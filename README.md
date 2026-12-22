@@ -27,9 +27,22 @@ For prime starts above 4,096 and at most 8,192, keep a start when its partner’
 
 [Statements](MeasuredChallenge.lean) · [Proofs](MeasuredSolution.lean) · [Comparator](measured/comparator.json) · [Scope and provenance](measured/formalization.yaml)
 
+## Splitting a modulus into three groups
+
+Can a list of logarithmic factor sizes be divided among three groups subject to simultaneous capacity constraints? For lists satisfying the prefix square inequalities, we prove the fixed and delayed packing branches, including a bounded transfer between groups. We also show how to add a small extra factor and retain explicit positive margins. These finite inequalities isolate the packing argument used by the twin-prime calculator.
+
+* **selected.** Reserve a sublist for the middle group and divide the remainder between the outer groups.
+* **flexible.** If every entry is at most t, a single transfer of at most t suffices to pack the full list.
+* **delayed.** After reserving the first factor and fitting a prefix, the small tail can use the same limited transfer.
+* **attach.** A new exponent between zero and z/2 can be added while retaining final margin z/40.
+* **fixed_branch.** An admissible selected sublist and the stated exponent bounds give a packing with intermediate margins.
+* **delayed_branch.** An initial factor, a controlled prefix and a small tail give a packing under the alternative exponent budget.
+
+[Statements](PackingChallenge.lean) · [Proofs](PackingSolution.lean) · [Comparator](packing/comparator.json) · [Scope and provenance](packing/formalization.yaml)
+
 ## Reproduction and provenance
 
-Run `lake exe cache get` and `lake build` using the pinned toolchain. Only the two statement modules have intentional proof holes. The proofs rely on propositional extensionality, classical choice and quotient soundness. The [first configuration](comparator.json) selects the five model theorems. The solution brings the required definitions and lemmas from [Surface](https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Surface.lean) together with the [Chain](https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean) argument. The original arithmetic development is unnecessary for this ordered-field proof.
+Run `lake exe cache get` and `lake build` using the pinned toolchain. Only the statement modules have intentional proof holes. The proofs rely on propositional extensionality, classical choice and quotient soundness. The [first configuration](comparator.json) selects the five model theorems. The solution brings the required definitions and lemmas from [Surface](https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Surface.lean) together with the [Chain](https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean) argument. The original arithmetic development is unnecessary for this ordered-field proof.
 
 The [source index](paper-index.tsv) gives the original file and line for every indexed declaration. Its source builds are the main development (core), the close-range bounds (strip), the recurrence calculation (recurrence), and the gap-two development (lift).
 

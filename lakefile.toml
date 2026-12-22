@@ -1,6 +1,6 @@
 name = "TwinPrimeBounds"
 version = "1.0.0"
-defaultTargets = ["Challenge", "Solution", "MeasuredChallenge", "MeasuredSolution"]
+defaultTargets = ["Challenge", "Solution", "MeasuredChallenge", "MeasuredSolution", "PackingChallenge", "PackingSolution"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,9 @@ name = "MeasuredChallenge"
 
 [[lean_lib]]
 name = "MeasuredSolution"
+
+[[lean_lib]]
+name = "PackingChallenge"
+
+[[lean_lib]]
+name = "PackingSolution"

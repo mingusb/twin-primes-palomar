@@ -1,0 +1,106 @@
+version: v0.4
+project:
+  name: A Calculator for Twin-Prime Bounds — splitting a modulus into three groups
+  description: Can a list of logarithmic factor sizes be divided among three groups subject to
+    simultaneous capacity constraints? For lists satisfying the prefix square inequalities, we
+    prove the fixed and delayed packing branches, including a bounded transfer between groups.
+    We also show how to add a small extra factor and retain explicit positive margins. These finite
+    inequalities isolate the packing argument used by the twin-prime calculator.
+  authors:
+  - Brian Mingus
+  license: MIT
+  responsible_maintainers:
+  - Brian Mingus
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N36
+  - 11N05
+sources:
+- title: A Calculator for Twin-Prime Bounds
+  authors:
+  - Brian Mingus
+  type: article
+  id: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/paper/main.tex
+  location: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/PrimeWindows-Research.pdf
+  relationship: formalizes
+  author_endorsement: participated
+  note: The packing anchor in the paper concerns the three groups in the modulus splitting argument.
+related_formalizations:
+- id: https://github.com/mingusb/twin-primes/tree/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator
+  relationship: adapts
+  note: The original SwitchSplit, SwitchFlex and SwitchSystem proofs now form one self-contained
+    module.
+status:
+  scope: Six deterministic packing statements on finite lists of real exponents. They do not provide
+    the prime distribution estimates that would be needed in further applications.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: AI-assisted development of the paper and Lean proofs. Codex separated statement
+      and proof modules, prepared provenance and ran Lean checks. The exact historical model versions
+      are unavailable.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Local machine and remote model inference
+    prompting_notes: Prepare the proof development behind the paper for Palomar, retaining the
+      original statements and all assumptions.
+  spend_usd: not tracked
+  notes: Brian Mingus directed the project. Codex assisted with literature searches, calculations,
+    proofs, programming, drafting and review.
+fidelity:
+  divergences: No known change to any of the six claims or their hypotheses. Module boundaries
+    were consolidated and print commands separated.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Statement and proof extraction from the pinned repository and verification of the paper
+    index. Partial human review of the article. No independent peer review.
+alignment:
+  namespace: Calculator.Switching
+  statements:
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/SwitchSplit.lean#L67
+    lean: Calculator.Switching.selected
+    module: PackingSolution
+    status: proved
+    note: Reserve a sublist for the middle group and divide the remainder between the outer groups.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/SwitchFlex.lean#L17
+    lean: Calculator.Switching.flexible
+    module: PackingSolution
+    status: proved
+    note: If every entry is at most t, a single transfer of at most t suffices to pack the full
+      list.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/SwitchFlex.lean#L63
+    lean: Calculator.Switching.delayed
+    module: PackingSolution
+    status: proved
+    note: After reserving the first factor and fitting a prefix, the small tail can use the same
+      limited transfer.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/SwitchSystem.lean#L23
+    lean: Calculator.Switching.attach
+    module: PackingSolution
+    status: proved
+    note: A new exponent between zero and z/2 can be added while retaining final margin z/40.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/SwitchSystem.lean#L45
+    lean: Calculator.Switching.fixed_branch
+    module: PackingSolution
+    status: proved
+    note: An admissible selected sublist and the stated exponent bounds give a packing with intermediate
+      margins.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/SwitchSystem.lean#L57
+    lean: Calculator.Switching.delayed_branch
+    module: PackingSolution
+    status: proved
+    note: An initial factor, a controlled prefix and a small tail give a packing under the alternative
+      exponent budget.
+acknowledgements: Lean and Mathlib contributors.

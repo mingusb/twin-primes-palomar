@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PackingChallenge",
+  "solution_module": "PackingSolution",
+  "theorem_names": [
+    "Calculator.Switching.selected",
+    "Calculator.Switching.flexible",
+    "Calculator.Switching.delayed",
+    "Calculator.Switching.attach",
+    "Calculator.Switching.fixed_branch",
+    "Calculator.Switching.delayed_branch"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
