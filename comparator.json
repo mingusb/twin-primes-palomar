@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Calculator.Chain.iff_tests",
+    "Calculator.Chain.exact_minimum",
+    "Calculator.Chain.attained",
+    "Calculator.Chain.monotone",
+    "Calculator.Chain.no_separator"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

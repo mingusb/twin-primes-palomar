@@ -1,0 +1,101 @@
+version: v0.4
+project:
+  name: A Calculator for Twin-Prime Bounds — the exact minimum for nested sieves
+  description: How many twin primes must a finite collection of sieve summaries account for? Over
+    any linearly ordered field, for a nonempty finite preorder of cutoffs, we characterize feasibility
+    by explicit inequalities and derive a sharp minimum in the relaxed count model. The endpoint
+    is attained, is monotone under tighter inputs and is zero when the separating restrictions
+    are neutralized. These conclusions concern the information in the summaries. They do not establish
+    infinitely many twin primes.
+  authors:
+  - Brian Mingus
+  license: MIT
+  responsible_maintainers:
+  - Brian Mingus
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N36
+  - 11N05
+sources:
+- title: A Calculator for Twin-Prime Bounds
+  authors:
+  - Brian Mingus
+  type: article
+  id: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/paper/main.tex
+  location: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/PrimeWindows-Research.pdf
+  relationship: formalizes
+  author_endorsement: participated
+  note: The anchors chain and zero in the paper identify the five statements of this submission.
+related_formalizations:
+- id: https://github.com/mingusb/twin-primes/tree/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator
+  relationship: adapts
+  note: The original Lean development by the author. This is an independent build of the Chain
+    proofs and the precise subset of Surface they use.
+status:
+  scope: Exact finite elimination in the ordered-field count relaxation. No assertion that the
+    minimizing table is realized by primes. Other paper anchors appear in the index only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: AI-assisted development of the paper and Lean proofs. Codex separated statement
+      and proof modules, prepared provenance and ran Lean checks. The exact historical model versions
+      are unavailable.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Local machine and remote model inference
+    prompting_notes: Prepare the proof development behind the paper for Palomar, retaining the
+      original statements and all assumptions.
+  spend_usd: not tracked
+  notes: Brian Mingus directed the project. Codex assisted with literature searches, calculations,
+    proofs, programming, drafting and review.
+fidelity:
+  divergences: The five types and proof arguments follow the source. Imports were narrowed, definitions
+    and helper lemmas were brought into one file, and audit commands were moved outside the proof.
+    The complete paper also contains arithmetic and analytic results outside this selection.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Source and index cross-checks, local Lean compilation and axiom reports for the five
+    proofs. The author has reviewed parts of the paper. There has been no independent human peer
+    review.
+alignment:
+  namespace: Calculator.Chain
+  statements:
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean#L78
+    lean: Calculator.Chain.iff_tests
+    module: Solution
+    status: proved
+    note: The tests on individual rows and the shared bound are necessary and sufficient.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean#L162
+    lean: Calculator.Chain.exact_minimum
+    module: Solution
+    status: proved
+    note: Feasible nonnegative counts form precisely the upper ray that starts at the computed
+      minimum.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean#L171
+    lean: Calculator.Chain.attained
+    module: Solution
+    status: proved
+    note: A feasible table realizes the endpoint.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean#L194
+    lean: Calculator.Chain.monotone
+    module: Solution
+    status: proved
+    note: Stronger row constraints and a smaller allowance can only raise the minimum.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean#L203
+    lean: Calculator.Chain.no_separator
+    module: Solution
+    status: proved
+    note: Neutralizing the separating information allows zero.
+acknowledgements: Lean and Mathlib contributors.
