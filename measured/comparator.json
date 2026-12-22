@@ -1,0 +1,17 @@
+{
+  "challenge_module": "MeasuredChallenge",
+  "solution_module": "MeasuredSolution",
+  "theorem_names": [
+    "Calculator.Measured.measurements",
+    "Calculator.Measured.recovered",
+    "Calculator.Measured.direct",
+    "Calculator.Measured.sharp"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

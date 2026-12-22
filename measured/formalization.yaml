@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: A Calculator for Twin-Prime Bounds — two sieve summaries on (4096, 8192]
+  description: Two filters on the shifted primes in a finite interval jointly force at least 65
+    twin-prime starts. Each summary alone permits zero in the integer count model, and a feasible
+    table attains 65 with both summaries. A separate enumeration proves that exactly 70 primes
+    p with 4096 < p ≤ 8192 have p+2 prime. The numerical checks use kernel reduction. No extrapolation
+    beyond this interval is asserted.
+  authors:
+  - Brian Mingus
+  license: MIT
+  responsible_maintainers:
+  - Brian Mingus
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N36
+  - 11N05
+sources:
+- title: A Calculator for Twin-Prime Bounds
+  authors:
+  - Brian Mingus
+  type: article
+  id: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/paper/main.tex
+  location: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/PrimeWindows-Research.pdf
+  relationship: formalizes
+  author_endorsement: participated
+  note: The measured anchor identifies all four statements. The lower-bound argument uses the
+    two disclosed summaries, independently of the direct count.
+related_formalizations:
+- id: https://github.com/mingusb/twin-primes/tree/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator
+  relationship: adapts
+  note: Dependencies of calculator/Measured.lean extracted from the original QuarterAux, ShiftTest,
+    FactorWindow and Nested files at the pinned revision.
+status:
+  scope: The finite experiment and sharpness for the two summaries shown in the paper. The feasible
+    abstract table giving 65 is not claimed to be a table of actual primes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: AI-assisted development of the paper and Lean proofs. Codex separated statement
+      and proof modules, prepared provenance and ran Lean checks. The exact historical model versions
+      are unavailable.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Local machine and remote model inference
+    prompting_notes: Prepare the proof development behind the paper for Palomar, retaining the
+      original statements and all assumptions.
+  spend_usd: not tracked
+  notes: Brian Mingus directed the project. Codex assisted with literature searches, calculations,
+    proofs, programming, drafting and review.
+fidelity:
+  divergences: Four original statements and proofs, with only their necessary definitions and
+    lemmas in the build. Imports narrowed, source files consolidated and print commands separated.
+    The upper cutoff concerns starts, not the second prime of a pair.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: The four proof types were extracted from the paper source and locally compiled with axiom
+    checks. The author reviewed parts of the paper. No independent human peer review.
+alignment:
+  namespace: Calculator.Measured
+  statements:
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Measured.lean#L70
+    lean: Calculator.Measured.measurements
+    module: MeasuredSolution
+    status: proved
+    note: Both filters give the reported counts by exact finite computation.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Measured.lean#L91
+    lean: Calculator.Measured.recovered
+    module: MeasuredSolution
+    status: proved
+    note: The summaries imply at least 65 pairs.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Measured.lean#L95
+    lean: Calculator.Measured.direct
+    module: MeasuredSolution
+    status: proved
+    note: Direct primality testing gives 70 pairs.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Measured.lean#L109
+    lean: Calculator.Measured.sharp
+    module: MeasuredSolution
+    status: proved
+    note: The best bound from the joint summaries is exactly 65 in the integer model.
+acknowledgements: Lean and Mathlib contributors.
