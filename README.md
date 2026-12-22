@@ -40,6 +40,23 @@ Can a list of logarithmic factor sizes be divided among three groups subject to 
 
 [Statements](PackingChallenge.lean) · [Proofs](PackingSolution.lean) · [Comparator](packing/comparator.json) · [Scope and provenance](packing/formalization.yaml)
 
+## How many noisy readings determine the count?
+
+Weight each prime p in (X, 2X] by r to the power Ω(p+2)−1, where Ω counts prime factors with multiplicity. The constant coefficient counts twin starts. We prove a uniform bound of 8.26 on error amplification and give a near-optimal sampling rule. At X = 10^12, seven readings with absolute error at most 1/20 suffice. Six can be ambiguous in the larger class of integer histograms with the same population bound.
+
+The links below go to the corresponding proofs. A pair of indistinguishable histograms need not occur in the primes. None of these results asserts an unconditional asymptotic estimate for the readings.
+
+* [Recovering the constant coefficient from positive weighted sums](MomentSolution.lean#L554) · 13 results
+* [Exact recovery with absolute errors in every sample](MomentSolution.lean#L327) · 9 results
+* [Recovery after either an odd or an even step](MomentSolution.lean#L1680) · 7 results
+* [Seven readings suffice at a trillion](MomentSolution.lean#L1265) · 8 results
+* [Two tables which agree within the observation error](MomentSolution.lean#L1487) · 12 results
+* [Optimal to within one reading and exact at a trillion](MomentSolution.lean#L1611) · 10 results
+* [An optimal adaptive pair of cancellations](MomentSolution.lean#L897) · 12 results
+* [Consistency between adjacent sums](MomentSolution.lean#L771) · 2 results
+
+[Statements](MomentChallenge.lean) · [Proofs](MomentSolution.lean) · [Comparator](moment/comparator.json) · [Scope and provenance](moment/formalization.yaml)
+
 ## Reproduction and provenance
 
 Run `lake exe cache get` and `lake build` using the pinned toolchain. Only the statement modules have intentional proof holes. The proofs rely on propositional extensionality, classical choice and quotient soundness. The [first configuration](comparator.json) selects the five model theorems. The solution brings the required definitions and lemmas from [Surface](https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Surface.lean) together with the [Chain](https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/calculator/Chain.lean) argument. The original arithmetic development is unnecessary for this ordered-field proof.

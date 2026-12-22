@@ -1,0 +1,448 @@
+version: v0.4
+project:
+  name: A Calculator for Twin-Prime Bounds — how many noisy readings determine the count?
+  description: Weight each prime p in (X, 2X] by r to the power Ω(p+2)−1, where Ω counts prime
+    factors with multiplicity. The constant coefficient counts twin starts. We prove a uniform
+    bound of 8.26 on error amplification and give a near-optimal sampling rule. At X = 10^12,
+    seven readings with absolute error at most 1/20 suffice. Six can be ambiguous in the larger
+    class of integer histograms with the same population bound.
+  authors:
+  - Brian Mingus
+  license: MIT
+  responsible_maintainers:
+  - Brian Mingus
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N36
+  - 11N05
+sources:
+- title: A Calculator for Twin-Prime Bounds
+  authors:
+  - Brian Mingus
+  type: article
+  id: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/paper/main.tex
+  location: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/PrimeWindows-Research.pdf
+  relationship: formalizes
+  author_endorsement: participated
+  note: Eight linked parts of the paper cover cancellation, accuracy, centering, the seven-reading
+    bound, indistinguishability, sample planning, adaptive cancellation and consistency.
+related_formalizations:
+- id: https://github.com/mingusb/twin-primes/tree/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two
+  relationship: adapts
+  note: The Lift modules and the definitions they use are combined here. Strip.primes comes from
+    calculator/close/Strip/Spec.lean in the same revision.
+status:
+  scope: Finite extrapolation and exact identification in the specified observation model. The
+    lower bound uses abstract histograms and does not assert that both can arise from primes.
+    Recovering a prime count assumes sufficiently accurate readings. Equivalences do not establish
+    infinitely many twin primes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: AI-assisted development of the paper and Lean proofs. Codex separated statement
+      and proof modules, prepared provenance and ran Lean checks. The exact historical model versions
+      are unavailable.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: Local machine and remote model inference
+    prompting_notes: Prepare the proof development behind the paper for Palomar, retaining the
+      original statements and all assumptions.
+  spend_usd: not tracked
+  notes: Brian Mingus directed the project. Codex assisted with literature searches, calculations,
+    proofs, programming, drafting and review.
+fidelity:
+  divergences: No known changes to the 73 statements. The Lean 4.33.0-rc1 development was extracted
+    into Lean 4.36.0 modules with focused imports, explicit names for ordered products and updated
+    library lemmas.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Paper index matched to original declarations and local axiom audit on the new toolchain.
+    Human review of the article is partial. No independent peer review.
+alignment:
+  namespace: GapTwo.Lift
+  statements:
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftKernel.lean#L31
+    lean: GapTwo.Lift.expansion
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftKernel.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftKernel.lean#L43
+    lean: GapTwo.Lift.zero_after
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftKernel.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftKernel.lean#L75
+    lean: GapTwo.Lift.at_zero
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftKernel.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSharp.lean#L13
+    lean: GapTwo.Lift.triangle
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftSharp.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSharp.lean#L30
+    lean: GapTwo.Lift.lead
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftSharp.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSharp.lean#L38
+    lean: GapTwo.Lift.step_ratio
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftSharp.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSharp.lean#L55
+    lean: GapTwo.Lift.largest
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftSharp.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSharpBound.lean#L38
+    lean: GapTwo.Lift.charge_starts
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftSharpBound.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftInterval.lean#L24
+    lean: GapTwo.Lift.monotone
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftInterval.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCalibrate.lean#L47
+    lean: GapTwo.Lift.least
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftCalibrate.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCalibrate.lean#L24
+    lean: GapTwo.Lift.safe
+    module: MomentSolution
+    status: proved
+    note: Recovering the constant coefficient from positive weighted sums. Source module LiftCalibrate.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCalibrate.lean#L53
+    lean: GapTwo.Lift.single
+    module: MomentSolution
+    status: proved
+    note: For X at least 16 the finite test is positive precisely when the interval has a twin
+      start.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCalibrate.lean#L57
+    lean: GapTwo.Lift.unbounded
+    module: MomentSolution
+    status: proved
+    note: Success for arbitrarily large endpoints is equivalent to unbounded twin primes. Neither
+      side is asserted unconditionally.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftStable.lean#L51
+    lean: GapTwo.Lift.stable
+    module: MomentSolution
+    status: proved
+    note: At all orders the absolute error amplification is at most 8.26.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftStable.lean#L64
+    lean: GapTwo.Lift.propagated
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftStable.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftRobust.lean#L10
+    lean: GapTwo.Lift.prime_cap
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftRobust.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftRobust.lean#L27
+    lean: GapTwo.Lift.rate_256
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftRobust.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCount.lean#L22
+    lean: GapTwo.Lift.full_precision
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftCount.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCount.lean#L52
+    lean: GapTwo.Lift.recover
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftCount.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftEnvelope.lean#L45
+    lean: GapTwo.Lift.section_error
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftEnvelope.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftTables.lean#L20
+    lean: GapTwo.Lift.even_cell
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftTables.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftTables.lean#L7
+    lean: GapTwo.Lift.odd_cell
+    module: MomentSolution
+    status: proved
+    note: Exact recovery with absolute errors in every sample. Source module LiftTables.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCentre.lean#L9
+    lean: GapTwo.Lift.histogram_formula
+    module: MomentSolution
+    status: proved
+    note: Recovery after either an odd or an even step. Source module LiftCentre.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCentre.lean#L27
+    lean: GapTwo.Lift.histogram_bias
+    module: MomentSolution
+    status: proved
+    note: Recovery after either an odd or an even step. Source module LiftCentre.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCentre.lean#L63
+    lean: GapTwo.Lift.offset
+    module: MomentSolution
+    status: proved
+    note: Recovery after either an odd or an even step. Source module LiftCentre.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPlan.lean#L10
+    lean: GapTwo.Lift.budget_possible
+    module: MomentSolution
+    status: proved
+    note: Recovery after either an odd or an even step. Source module LiftPlan.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPlan.lean#L34
+    lean: GapTwo.Lift.count_correct
+    module: MomentSolution
+    status: proved
+    note: A certified error budget smaller than one half gives recovery by nearest-integer rounding.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPlan.lean#L42
+    lean: GapTwo.Lift.threshold
+    module: MomentSolution
+    status: proved
+    note: Recovery after either an odd or an even step. Source module LiftPlan.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPlan.lean#L53
+    lean: GapTwo.Lift.auto_goal
+    module: MomentSolution
+    status: proved
+    note: Under the stated bounds and sample accuracy, the decision test succeeds at arbitrarily
+      large endpoints exactly when the twin primes are unbounded.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPopulation.lean#L12
+    lean: GapTwo.Lift.population
+    module: MomentSolution
+    status: proved
+    note: The central binomial coefficient bounds the interval prime population.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPopulation.lean#L29
+    lean: GapTwo.Lift.rates
+    module: MomentSolution
+    status: proved
+    note: Seven readings suffice at a trillion. Source module LiftPopulation.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPopulation.lean#L51
+    lean: GapTwo.Lift.trillion_rate
+    module: MomentSolution
+    status: proved
+    note: Seven readings suffice at a trillion. Source module LiftPopulation.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSeven.lean#L8
+    lean: GapTwo.Lift.population_limit
+    module: MomentSolution
+    status: proved
+    note: Seven readings suffice at a trillion. Source module LiftSeven.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSeven.lean#L13
+    lean: GapTwo.Lift.trillion_population
+    module: MomentSolution
+    status: proved
+    note: Seven readings suffice at a trillion. Source module LiftSeven.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSeven.lean#L16
+    lean: GapTwo.Lift.seven_budget
+    module: MomentSolution
+    status: proved
+    note: Seven readings suffice at a trillion. Source module LiftSeven.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSeven.lean#L20
+    lean: GapTwo.Lift.seven
+    module: MomentSolution
+    status: proved
+    note: Seven readings suffice at a trillion. Source module LiftSeven.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSeven.lean#L28
+    lean: GapTwo.Lift.seven_actual
+    module: MomentSolution
+    status: proved
+    note: The seven-sample bound applies to the actual prime sum at X = 10^12 conditional on the
+      stated sample accuracies.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCollision.lean#L44
+    lean: GapTwo.Lift.coef_expansion
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftCollision.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCollision.lean#L50
+    lean: GapTwo.Lift.vanishes
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftCollision.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftCollision.lean#L57
+    lean: GapTwo.Lift.total_coef
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftCollision.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftQuantize.lean#L22
+    lean: GapTwo.Lift.nearest_population
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftQuantize.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftQuantize.lean#L32
+    lean: GapTwo.Lift.nearest_reading
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftQuantize.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSplit.lean#L19
+    lean: GapTwo.Lift.split_constant
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftSplit.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSplit.lean#L23
+    lean: GapTwo.Lift.split_readings
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftSplit.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSplit.lean#L36
+    lean: GapTwo.Lift.split_counts
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftSplit.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftHide.lean#L21
+    lean: GapTwo.Lift.hides_pair
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftHide.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftHide.lean#L56
+    lean: GapTwo.Lift.six_budget
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftHide.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftHide.lean#L59
+    lean: GapTwo.Lift.six
+    module: MomentSolution
+    status: proved
+    note: With six readings, the abstract histogram model admits two different constant terms
+      at the stated error tolerance.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftExactSamples.lean#L21
+    lean: GapTwo.Lift.exact_hides
+    module: MomentSolution
+    status: proved
+    note: Two tables which agree within the observation error. Source module LiftExactSamples.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPrice.lean#L14
+    lean: GapTwo.Lift.vol_price
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftPrice.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPrice.lean#L37
+    lean: GapTwo.Lift.overhead
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftPrice.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPrice.lean#L50
+    lean: GapTwo.Lift.hide_price
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftPrice.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftMinimax.lean#L18
+    lean: GapTwo.Lift.identifies_of_budget
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftMinimax.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftMinimax.lean#L28
+    lean: GapTwo.Lift.not_identifies
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftMinimax.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftMinimax.lean#L35
+    lean: GapTwo.Lift.one_step
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftMinimax.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftMinimax.lean#L48
+    lean: GapTwo.Lift.failed_budget
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftMinimax.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftMinimax.lean#L57
+    lean: GapTwo.Lift.within_one
+    module: MomentSolution
+    status: proved
+    note: Optimal to within one reading and exact at a trillion. Source module LiftMinimax.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftMinimax.lean#L62
+    lean: GapTwo.Lift.seven_minimal
+    module: MomentSolution
+    status: proved
+    note: Seven samples suffice at the stated population cap and error 1/20, while any smaller
+      number can leave the constant term undetermined.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftPlan.lean#L23
+    lean: GapTwo.Lift.plan
+    module: MomentSolution
+    status: proved
+    note: For rates up to 1/5 and noise 1/20, a successful plan uses at most one more reading
+      than necessary.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftChoice.lean#L21
+    lean: GapTwo.Lift.no_between
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftChoice.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftChoice.lean#L38
+    lean: GapTwo.Lift.ordinary
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftChoice.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftChoice.lean#L64
+    lean: GapTwo.Lift.valid
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftChoice.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftOptimal.lean#L30
+    lean: GapTwo.Lift.best
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftOptimal.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftOptimal.lean#L53
+    lean: GapTwo.Lift.maximize
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftOptimal.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftOptimal.lean#L60
+    lean: GapTwo.Lift.locate
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftOptimal.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSpread.lean#L61
+    lean: GapTwo.Lift.consecutive
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftSpread.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSpread.lean#L70
+    lean: GapTwo.Lift.exists_choice
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftSpread.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftSpread.lean#L92
+    lean: GapTwo.Lift.dominates_fixed
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftSpread.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftNoisy.lean#L18
+    lean: GapTwo.Lift.lower_observed
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftNoisy.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftNoisy.lean#L28
+    lean: GapTwo.Lift.direct
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftNoisy.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftNoisy.lean#L41
+    lean: GapTwo.Lift.example_gain
+    module: MomentSolution
+    status: proved
+    note: An optimal adaptive pair of cancellations. Source module LiftNoisy.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftVariance.lean#L30
+    lean: GapTwo.Lift.variance
+    module: MomentSolution
+    status: proved
+    note: Consistency between adjacent sums. Source module LiftVariance.
+  - source: https://github.com/mingusb/twin-primes/blob/fb35efd436e8e301720b9afee77a03ee2199bfa1/research/gap-two/LiftVariance.lean#L43
+    lean: GapTwo.Lift.variance_cell
+    module: MomentSolution
+    status: proved
+    note: Consistency between adjacent sums. Source module LiftVariance.
+acknowledgements: Lean and Mathlib contributors.
